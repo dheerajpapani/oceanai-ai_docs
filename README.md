@@ -2,190 +2,218 @@
 
 A full-stack application that enables users to generate professional documents (Word, PowerPoint) with AI-powered content generation, refinement, and export capabilities.
 
+🌐 **Live Deployments**
+- **Backend (Render):** https://oceanai-ai-docs.onrender.com  
+- **Frontend (Vercel):** https://oceanai-ai-docs.vercel.app  
+
+These links represent the production-ready live version of the platform.
+
 ## Features
 
-- **User Authentication**: JWT-based secure authentication
-- **Document Generation**: Support for .docx and .pptx formats
-- **AI Integration**: Powered by Google Gemini API
-- **Content Refinement**: Interactive interface for iterative content improvements
-- **Export**: Download finalized documents in Word or PowerPoint format
-- **Database**: PostgreSQL for persistent storage
+- **User Authentication** — Secure JWT-based login  
+- **AI Content Generation** — Powered by Google Gemini  
+- **Word & PowerPoint Output** — Export clean .docx and .pptx files  
+- **Refinement Workflow** — Iterative AI-assisted improvements  
+- **Feedback System** — Like/Dislike + comments per section  
+- **PostgreSQL Persistence** — Full async workflow using asyncpg  
 
 ## Architecture
 
 ### Backend
-- **Framework**: FastAPI (Python)
-- **Authentication**: JWT
-- **Database**: PostgreSQL with asyncpg
-- **AI**: Google Generative AI (Gemini)
-- **Document Generation**: python-docx, python-pptx
+- FastAPI  
+- PostgreSQL + asyncpg  
+- JWT authentication  
+- Google Generative AI (Gemini)  
+- python-docx & python-pptx  
 
 ### Frontend
-- **Framework**: Next.js 15 (React)
-- **Styling**: Tailwind CSS
-- **UI Components**: shadcn/ui
-- **State Management**: React hooks
+- Next.js 15  
+- Tailwind CSS  
+- shadcn/ui components  
+- React Hooks  
 
 ## Setup Instructions
 
 ### Prerequisites
 - Python 3.11+
 - Node.js 18+
-- PostgreSQL 14+
-- Google Gemini API key
+- PostgreSQL
+- Gemini API Key
 
-### Backend Setup
+---
 
-1. **Clone and navigate to backend**
-\`\`\`bash
+## Backend Setup
+
+```bash
 cd backend
 python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+source venv/bin/activate     # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-\`\`\`
+````
 
-2. **Configure environment variables**
-\`\`\`bash
-cp .env.example .env
-\`\`\`
+Create `.env`:
 
-Edit `.env` and add your credentials:
-\`\`\`
+```
 DATABASE_URL=postgresql://user:password@localhost:5432/docgen
 JWT_SECRET=your-super-secret-key-here
 GEMINI_API_KEY=your-gemini-api-key
 FRONTEND_URL=http://localhost:3000
-\`\`\`
+```
 
-3. **Initialize database**
-\`\`\`bash
+Initialize DB:
+
+```bash
 psql -U postgres -d docgen -f init_db.sql
-\`\`\`
+```
 
-4. **Run backend**
-\`\`\`bash
-python main.py
-# Or with uvicorn:
+Run backend:
+
+```bash
 uvicorn main:app --reload --host 0.0.0.0 --port 8000
-\`\`\`
+```
 
-### Frontend Setup
+---
 
-1. **Install dependencies**
-\`\`\`bash
+## Frontend Setup
+
+```bash
 npm install
-\`\`\`
+```
 
-2. **Configure environment variables**
 Create `.env.local`:
-\`\`\`
+
+```
 NEXT_PUBLIC_API_URL=http://localhost:8000
-\`\`\`
+```
 
-3. **Run development server**
-\`\`\`bash
+Run:
+
+```bash
 npm run dev
-\`\`\`
+```
 
-Visit http://localhost:3000
+Visit: [http://localhost:3000](http://localhost:3000)
+
+---
 
 ## Usage Flow
 
-1. **Register/Login**: Create an account or login
-2. **Create Project**: Choose document type and main topic
-3. **Configure Structure**: Define sections (for Word) or slide titles (for PowerPoint)
-4. **Generate Content**: AI generates content for each section
-5. **Refine**: Iteratively improve content with refinement prompts
-6. **Export**: Download the finalized document
+1. Register or log in
+2. Create project
+3. Configure structure
+4. Generate AI content
+5. Refine content
+6. Export .docx / .pptx
+
+---
 
 ## API Endpoints
 
-### Authentication
-- `POST /api/auth/register` - Register new user
-- `POST /api/auth/login` - Login user
+### Auth
+
+* POST `/api/auth/register`
+* POST `/api/auth/login`
 
 ### Projects
-- `POST /api/projects` - Create new project
-- `GET /api/projects` - List user's projects
-- `GET /api/projects/{id}` - Get project details
-- `POST /api/projects/{id}/config` - Save document configuration
 
-### Generation & Refinement
-- `POST /api/projects/{id}/generate` - Generate content
-- `POST /api/projects/{id}/refine` - Refine content
-- `POST /api/projects/{id}/feedback` - Submit feedback
+* POST `/api/projects`
+* GET `/api/projects`
+* GET `/api/projects/{id}`
+* POST `/api/projects/{id}/config`
+* POST `/api/projects/{id}/suggest-outline`
+
+### AI
+
+* POST `/api/projects/{id}/generate`
+* POST `/api/projects/{id}/refine`
+* POST `/api/projects/{id}/feedback`
 
 ### Export
-- `GET /api/projects/{id}/export/{format}` - Export document (docx/pptx)
+
+* GET `/api/projects/{id}/export/{format}`
+
+---
 
 ## Deployment
 
-### Deploy Backend to Render
+### Backend on Render
 
-1. Create Render account and connect GitHub
-2. Create new Web Service
-3. Set build command: `pip install -r requirements.txt`
-4. Set start command: `uvicorn main:app --host 0.0.0.0 --port 8000`
-5. Add environment variables
-6. Deploy
+Live URL → **[https://oceanai-ai-docs.onrender.com](https://oceanai-ai-docs.onrender.com)**
 
-### Deploy Frontend to Vercel
+Render Settings:
 
-1. Create Vercel account and connect GitHub
-2. Import project
-3. Add environment variable: `NEXT_PUBLIC_API_URL=<YOUR_RENDER_URL>`
-4. Deploy
+* Build: `pip install -r requirements.txt`
+* Start: `uvicorn main:app --host 0.0.0.0 --port 8000`
+* Add environment variables
+* Auto-deploy from GitHub
+
+### Frontend on Vercel
+
+Live URL → **[https://oceanai-ai-docs.vercel.app](https://oceanai-ai-docs.vercel.app)**
+
+Vercel Settings:
+
+* Add `NEXT_PUBLIC_API_URL=https://oceanai-ai-docs.onrender.com`
+* Framework: Next.js
+* Automatic deployments from GitHub
+
+---
 
 ## Environment Variables
 
 ### Backend (.env)
-- `DATABASE_URL`: PostgreSQL connection string
-- `JWT_SECRET`: Secret key for JWT signing
-- `GEMINI_API_KEY`: Google Gemini API key
-- `FRONTEND_URL`: Frontend application URL
+
+```
+DATABASE_URL=
+JWT_SECRET=
+GEMINI_API_KEY=
+FRONTEND_URL=
+```
 
 ### Frontend (.env.local)
-- `NEXT_PUBLIC_API_URL`: Backend API URL
 
-## Tech Stack
+```
+NEXT_PUBLIC_API_URL=
+```
 
-- **Backend**: FastAPI, asyncpg, python-docx, python-pptx, Google Generative AI
-- **Frontend**: Next.js 15, React, Tailwind CSS, shadcn/ui
-- **Database**: PostgreSQL
-- **Deployment**: Vercel (Frontend), Render (Backend)
+---
 
 ## Project Structure
 
-\`\`\`
+```
 .
 ├── backend/
-│   ├── main.py              # FastAPI application
-│   ├── init_db.sql          # Database schema
-│   ├── requirements.txt      # Python dependencies
-│   └── .env.example          # Environment template
+│   ├── main.py
+│   ├── init_db.sql
+│   ├── requirements.txt
+│   └── .env.example
 ├── app/
-│   ├── page.tsx             # Landing page
-│   ├── layout.tsx           # Root layout
+│   ├── page.tsx
+│   ├── layout.tsx
 │   ├── auth/
-│   │   ├── login/
-│   │   └── register/
-│   ├── dashboard/           # Projects dashboard
-│   └── projects/            # Project editor
-├── components/              # React components
-├── .env.local              # Environment configuration
+│   ├── dashboard/
+│   └── projects/
+├── components/
+├── .env.local
 └── README.md
-\`\`\`
+```
+
+---
 
 ## Future Enhancements
 
-- Multi-user collaboration
-- Template library
-- Version history
-- Advanced formatting options
-- Custom AI model selection
-- Document comments/annotations
-- Batch processing
+* Real-time collaboration
+* Template library
+* Document version history
+* Advanced formatting tools
+* Multiple AI model choices
+* Commenting & annotation system
+* Batch document generation
+
+---
 
 ## License
 
+```
 MIT
+```
