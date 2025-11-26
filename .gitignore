@@ -1,0 +1,90 @@
+# -------------------------
+# NEXT.JS / REACT FRONTEND
+# -------------------------
+node_modules/
+.next/
+out/
+build/
+dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tsbuildinfo
+
+# environment
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+
+# editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# -------------------------
+# PYTHON BACKEND (FASTAPI)
+# -------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pkl
+*.log
+
+# virtual environments
+venv/
+.venv/
+ENV/
+env/
+
+# poetry / pip build artifacts
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# python cache
+pip-wheel-metadata/
+.cache/
+pytest_cache/
+
+# -------------------------
+# SECRET FILES
+# -------------------------
+*.pem
+*.key
+*.crt
+
+# -------------------------
+# DOCUMENT EXPORT TEMP
+# -------------------------
+tmp/
+tmp/**
+/tmp/
+*.docx
+*.pptx
+
+# -------------------------
+# MISC
+# -------------------------
+*.sqlite
+*.sqlite3
+*.db
